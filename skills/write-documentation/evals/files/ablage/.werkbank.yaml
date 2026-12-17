@@ -1,0 +1,20 @@
+version: 0
+
+skills:
+  write-documentation:
+    user:
+      path: docs/user
+      audience: Endbenutzer
+      language: DE
+      instructions: |
+        Wir nutzen mkdocs, beschränke dich auf die wesentlichen Features.
+    project:
+      path: docs/project
+      audience: Developer, Maintainer, Operations, Security
+      language: EN
+      features:
+        siem:
+          instructions: |
+            Application Owner: team-ablage
+            Priorities: high = IT-Security calls team-ablage at any time, medium = mail, next working day
+            Test environment: staging (https://ablage.staging.example.com)

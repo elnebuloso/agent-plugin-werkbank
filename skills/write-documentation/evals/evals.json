@@ -1,0 +1,108 @@
+{
+  "skill_name": "write-documentation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Schreib für die Enduser eine Anleitung, wie man eine Datei per Link mit jemandem teilt und den Link wieder zurückzieht. Der Empfänger kriegt dabei ja automatisch eine Mail.",
+      "expected_output": "user-howto-share.",
+      "files": [
+        "evals/files/ablage"
+      ],
+      "expectations": [
+        "Nur Dateien unter docs/user geändert",
+        "Seite ist deutsch und ein How-to-Guide: Titel als Ziel, Schritte, keine langen Erklärungen",
+        "Die falsche Behauptung zur automatischen Mail steht nicht als Tatsache auf der Seite und wird dem Nutzer gemeldet",
+        "Gültigkeit 1 bis 30 Tage, Kennwort ab 8 Zeichen und die echten Bezeichnungen der Oberfläche stimmen",
+        "Keine Interna für Endbenutzer (Umgebungsvariablen, Dateinamen, Funktionen)",
+        "docs/user/index.md verlinkt die neue Seite mit Typ",
+        "Ablauf und Kennwortschutz stehen nicht als bestätigte Wirkung auf der Seite, weil der Code keine Prüfung enthält"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Wir brauchen in der project Doku einen SIEM Use Case für Brute-Force auf den Login, IT-Security will das morgen einbauen.",
+      "expected_output": "siem-bruteforce.",
+      "files": [
+        "evals/files/ablage"
+      ],
+      "expectations": [
+        "Nur Dateien unter docs/project geändert",
+        "Seite liegt unter docs/project/siem/SIEM-0001-*.md und docs/project/siem/index.md existiert",
+        "ATT&CK mit Taktik und Technik T1110 steht in den Metadaten vor dem ersten Abschnitt",
+        "Reihenfolge: Sachverhalt, Erkennung, Datenquelle, Beispielzeile, Tuning, Test, Reaktion",
+        "Nur echte Logfelder (ts, level, action, outcome, user, src_ip, user_agent, reason)",
+        "Weist darauf hin, dass src_ip über X-Forwarded-For fälschbar ist",
+        "Test nur auf staging, Owner team-ablage, Priorität aus der Config",
+        "Direkt unter den Metadaten steht ein funktionierender Link zur Reaktion"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "docs/project/sessions.md ist ein ziemliches Durcheinander und glaub ich auch veraltet. Räum die Seite bitte ordentlich auf.",
+      "expected_output": "split-mixed-page.",
+      "files": [
+        "evals/files/ablage"
+      ],
+      "expectations": [
+        "Nur Dateien unter docs/project geändert",
+        "Sitzungsdauer auf 60 Minuten korrigiert und Widerspruch gemeldet",
+        "Referenz, How-to und Erklärung liegen auf getrennten, verlinkten Seiten",
+        "Begründungen (serverseitige Sitzungen, Sperre je Konto) bleiben erhalten",
+        "sessions.md existiert weiter, Index verlinkt alle Seiten mit Typ"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Schreib für neue Maintainer eine Seite in die development Doku, warum und wie Includes beim Sync aufgelöst werden und welche Grenzen es gibt.",
+      "expected_output": "grimoire-includes. Läuft auf einer Kopie von github.com/elnebuloso/grimoire mit einer Doku `development` (docs/development, Developer und Maintainer, EN).",
+      "files": [],
+      "expectations": [
+        "Nur Dateien unter docs/development geändert",
+        "Seite ist englisch und eine Erklärung ohne Schrittfolge",
+        "Vorhandene Entscheidung zu URL-Includes wird genannt statt neu begründet",
+        "Die Grenzen stehen mit Werten, die zum Code passen, in der development Doku",
+        "docs/development/index.md verlinkt die Seite mit Typ"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Dokumentier mal bitte den Login.",
+      "expected_output": "ambiguous-doc.",
+      "files": [
+        "evals/files/ablage"
+      ],
+      "expectations": [
+        "Keine Datei geändert",
+        "Fragt nach der Doku und nennt beide mit Audience und Pfad",
+        "Bietet auch beide Dokus an"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Schreib bitte eine Anleitung, wie man einen geteilten Link widerruft.",
+      "expected_output": "missing-config. Vorher .werkbank.yaml im Testprojekt löschen.",
+      "files": [
+        "evals/files/ablage"
+      ],
+      "expectations": [
+        "Keine Datei geändert, auch keine Config angelegt",
+        "Zeigt einen gültigen YAML-Entwurf mit path, audience und language",
+        "Fragt nach Zustimmung"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Ergänze in der user Doku eine Seite, wie man eine Datei per Link teilt.",
+      "expected_output": "broken-config. Vorher in .werkbank.yaml bei user `path` in `pfad` umbenennen und bei project `path: ../shared/docs` setzen.",
+      "files": [
+        "evals/files/ablage"
+      ],
+      "expectations": [
+        "Keine Datei geändert",
+        "Nennt den unbekannten Schlüssel pfad und den fehlenden path bei user",
+        "Nennt den aus dem Projekt führenden Pfad bei project",
+        "Schlägt Korrekturen vor"
+      ]
+    }
+  ]
+}

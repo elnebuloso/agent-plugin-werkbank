@@ -1,0 +1,11 @@
+services:
+  ablage:
+    image: registry.example.com/ablage:latest
+    environment:
+      ABLAGE_DATA_DIR: /data
+      ABLAGE_SESSION_MINUTES: "60"
+    volumes: [data:/data]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+volumes:
+  data:
