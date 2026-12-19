@@ -3,7 +3,7 @@
 ## Language
 
 - `README.md`, skills (`SKILL.md`) and agents are written in German.
-- `CLAUDE.md` and commit messages are written in English.
+- `AGENTS.md` and commit messages are written in English.
 
 ## Plugin description
 
