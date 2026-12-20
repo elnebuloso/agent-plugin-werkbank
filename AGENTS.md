@@ -49,14 +49,14 @@
 
 - The plugin version lives in `.claude-plugin/plugin.json`. Claude Code detects
   updates by this version only — without a bump, users get no update.
-- Before pushing, bump it to match the commits since the last release, using SemVer
-  derived from the Conventional Commit types in that batch:
-  - `fix:` → patch (`0.0.x`)
-  - `feat:` → minor (`0.x.0`)
-  - `feat!:` / `BREAKING CHANGE:` → major (`x.0.0`)
-  - While pre-1.0 (`0.y.z`): breaking changes bump the minor, not the major.
-- Take the highest-order change across the batch. A batch of only `docs`/`chore`/`refactor`
-  needs no bump.
+- Never change the version by hand. On a push to `main`, `.github/workflows/release.yml`
+  runs semantic-release, which derives it from the Conventional Commits since the last
+  tag, commits it as `chore: release <version>`, tags `v<version>` and publishes the
+  GitHub release.
+- `fix:`, `perf:` and reverts → patch, `feat:` → minor. While pre-1.0, a breaking change
+  (`feat!:` / `BREAKING CHANGE:`) bumps the minor too; the rule in `.releaserc.json` that
+  does this goes when 1.0 is due. `docs`/`chore`/`ci`/`refactor`/`style` release nothing.
+- The release commit lands on `main`: pull before the next push.
 
 <!-- BACKLOG.MD GUIDELINES START -->
 <!-- backlog.md-instructions-version: 2.0.0 -->
