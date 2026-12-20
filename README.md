@@ -18,8 +18,12 @@ claude plugin update werkbank@elnebuloso
 
 ## Konfiguration
 
-Die Skills passen sich über eine Datei im Projekt-Root an: `.werkbank.yaml`. Jeder Skill liest nur seinen eigenen
-Abschnitt unter `skills`.
+`adrs-consolidate`, `backlog-from-code-audit` und `mockups` nehmen Einstellungen wie Sprache und
+Verzeichnisse aus den Regeln, die [charter](https://github.com/elnebuloso/agent-plugin-charter) mit
+`/charter:install-rules` installiert. Fehlt die Regel, fragen sie nach.
+
+`write-documentation` liest seine Einstellungen aus `.werkbank.yaml` im Projekt-Root. Die übrigen
+Skills brauchen keine Konfiguration.
 
 ```yaml
 version: 0
@@ -45,10 +49,6 @@ skills:
 ```
 
 ## Skills
-
-`adrs-consolidate`, `backlog-from-code-audit` und `mockups` lesen Einstellungen wie Sprache und
-Verzeichnisse aus den Regeln, die [charter](https://github.com/elnebuloso/agent-plugin-charter) mit
-`/charter:install-rules` installiert. Fehlt die Regel, fragen sie nach.
 
 ### Write Documentation – `/werkbank:write-documentation`
 
