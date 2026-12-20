@@ -52,6 +52,13 @@ This repo is the `werkbank` plugin: skills and tools for daily software developm
 - A skill section is 2–4 lines of prose on purpose and core behaviour, no tables.
 - The sections follow the order in which the skills are used.
 
+### Settings from charter
+
+A skill that needs a setting such as the ADR directory reads it from the rule the `charter` plugin
+installed, `.claude/rules/agent-plugin-charter/<rule>.md`, and asks when that file is missing. It
+never hardcodes the default.
+
 ### Language
 
-`README.md`, skills and agents are written in German, `AGENTS.md` in English.
+`README.md` and the skill `write-documentation` are written in German; `AGENTS.md`, all other skills
+and the agents in English.

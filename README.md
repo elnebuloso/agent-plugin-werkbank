@@ -46,6 +46,10 @@ skills:
 
 ## Skills
 
+`adrs-consolidate`, `backlog-from-code-audit` und `mockups` lesen Einstellungen wie Sprache und
+Verzeichnisse aus den Regeln, die [charter](https://github.com/elnebuloso/agent-plugin-charter) mit
+`/charter:install-rules` installiert. Fehlt die Regel, fragen sie nach.
+
 ### Write Documentation – `/werkbank:write-documentation`
 
 Schreibt und überarbeitet Dokumentation nach [Diátaxis](https://diataxis.fr/): Jede Seite ist Tutorial, How-to-Guide,
@@ -56,3 +60,39 @@ er eine vor; ist sie fehlerhaft, bricht er ab, ohne etwas zu schreiben.
 Pflicht je Doku sind `path`, `audience` und `language`. Optional sind `instructions` für Vorgaben des Projekts und
 `features` für besondere Seitenformen. Bisher gibt es `siem`: SIEM-Use-Cases für IT-Security mit festem Aufbau,
 ATT&CK-Zuordnung und eigenem Index.
+
+### Code Audit – `/werkbank:code-audit`
+
+Prüft den bestehenden Code statt eines Diffs, mit dem Blick eines Senior-Entwicklers, der das Projekt
+übernehmen müsste, und gemessen an den Regeln des Projekts. Schreibt einen Bericht nach
+`docs/audits/` und ändert keine Quelldatei. Umfang als Argument: `/werkbank:code-audit src/api`.
+
+### Backlog from Code Audit – `/werkbank:backlog-from-code-audit`
+
+Macht aus den Befunden eines Audits Aufgaben für Backlog.md: eine je Befund, Fragen als eigene
+Aufgaben, vorhandene werden ergänzt statt verdoppelt. Zeigt eine Vorschau und schreibt erst nach
+Freigabe. Datei und Meilenstein gehen als Argumente mit.
+
+### Testing Strategy – `/werkbank:testing-strategy`
+
+Misst die Testsuiten eines Projekts und schreibt `.claude/rules/testing-strategy.md`: die günstigste
+Prüfung je Art von Änderung, die vollen Suiten erst vor dem Ausliefern. Korrekturen an Tests und
+Task-Runner schlägt der Skill nur vor. CI bleibt unverändert, committet wird nichts.
+
+### UX Analysis – `/werkbank:ux-analysis`
+
+Untersucht Bedienbarkeit und Struktur einer Webanwendung als Ganzes und schreibt ein Zielkonzept nach
+`docs/ux/`: Probleme, Sitemap, Zweck jeder Seite, Komponenten und ein priorisierter Plan. Ändert
+nichts am Projekt. Die visuelle Gestaltung übernimmt `/werkbank:mockups`.
+
+### Mockups – `/werkbank:mockups`
+
+Entwickelt das visuelle Design über klickbare Entwürfe aus reinem HTML und CSS: mehrere Richtungen
+nebeneinander, dann die gewählte Schritt für Schritt weiter. Am Ende stehen eine
+Design-Beschreibung und eine Seite mit allen Komponenten. Gebaute Versionen bleiben unverändert.
+
+### ADRs Consolidate – `/werkbank:adrs-consolidate`
+
+Ordnet die ADRs eines Projekts so, dass jede Frage von genau einem ADR beantwortet wird. Teilweise
+überholte werden durch neue ersetzt und bleiben als „superseded“ erhalten, gelöscht wird keiner.
+Arbeitet in Phasen und holt vor jeder Änderung eine Freigabe ein.
