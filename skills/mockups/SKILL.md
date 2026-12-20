@@ -132,5 +132,6 @@ is a description of the chosen version, and a page that shows it applied to ever
    the frontend to the description. Unless it is installed, tell the user to install it with
    `/charter:install-rules design`, set to the description's path. Then offer to delete
    `.claude/rules/agent-plugin-charter/v0-design.md`. Committing anything is the user's call.
-6. Offer to delete `<mockup-dir>/` — the description and the component page hold the result. If
-   git ignores it, say that nothing brings it back.
+6. Once the user has looked at the component page, offer to delete it together with
+   `<mockup-dir>/` — the description holds the result, and nothing keeps the page in step with it.
+   Say which of the two git does not hold: nothing brings that back.

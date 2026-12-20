@@ -88,8 +88,8 @@ nichts am Projekt. Die visuelle Gestaltung übernimmt `/werkbank:mockups`.
 ### Mockups – `/werkbank:mockups`
 
 Entwickelt das visuelle Design über klickbare Entwürfe aus reinem HTML und CSS: mehrere Richtungen
-nebeneinander, dann die gewählte Schritt für Schritt weiter. Am Ende stehen eine
-Design-Beschreibung und eine Seite mit allen Komponenten. Gebaute Versionen bleiben unverändert.
+nebeneinander, dann die gewählte Schritt für Schritt weiter. Am Ende steht eine Design-Beschreibung.
+Eine Seite mit allen Komponenten dient der Kontrolle und kann danach mit den Entwürfen weg.
 
 ### ADRs Consolidate – `/werkbank:adrs-consolidate`
 
